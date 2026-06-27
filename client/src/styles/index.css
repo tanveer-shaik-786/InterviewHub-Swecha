@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-body;
+  }
+  body {
+    @apply bg-surface-50 text-surface-900 dark:bg-surface-950 dark:text-surface-100 transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+  ::selection {
+    @apply bg-primary-500/30 text-primary-900 dark:text-white;
+  }
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-300 dark:bg-surface-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-400 dark:bg-surface-600;
+  }
+}
+
+@layer components {
+  /* Glassmorphism base */
+  .glass {
+    @apply bg-white/70 dark:bg-surface-900/60 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-glass dark:shadow-glass-dark;
+  }
+  .glass-card {
+    @apply bg-white/60 dark:bg-surface-800/50 backdrop-blur-lg border border-white/30 dark:border-white/10 shadow-glass dark:shadow-glass-dark rounded-2xl;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500 hover:shadow-glass-lg hover:border-primary-500/20 dark:hover:border-primary-400/20 hover:-translate-y-1;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 via-secondary-500 to-pink-500;
+  }
+  .gradient-text-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-700;
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #2563EB, #7C3AED, #EC4899);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Glowing orb backgrounds */
+  .orb {
+    @apply absolute rounded-full blur-3xl opacity-30 dark:opacity-20;
+  }
+  .orb-primary {
+    @apply orb bg-primary-500;
+  }
+  .orb-secondary {
+    @apply orb bg-secondary-500;
+  }
+  .orb-pink {
+    @apply orb bg-pink-500;
+  }
+
+  /* Button base */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-700
+      text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25
+      hover:shadow-xl hover:shadow-primary-500/30 hover:-translate-y-0.5
+      active:translate-y-0 transition-all duration-300;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+      bg-white/80 dark:bg-surface-800/80 backdrop-blur-sm
+      text-surface-900 dark:text-surface-100
+      border border-surface-200 dark:border-surface-700
+      font-semibold rounded-xl
+      hover:bg-white dark:hover:bg-surface-700
+      hover:border-primary-500/30 hover:-translate-y-0.5
+      active:translate-y-0 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
